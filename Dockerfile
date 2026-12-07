@@ -15,7 +15,7 @@ RUN set -eu; \
         GOOS="$TARGETOS" GOARCH="$TARGETARCH" CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/tupi-mcp ./cmd/tupi-mcp; \
     fi
 
-FROM alpine:3.24 AS certificates
+FROM alpine:3.25 AS certificates
 
 RUN apk add --no-cache ca-certificates
 
