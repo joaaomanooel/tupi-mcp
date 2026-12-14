@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine3.24 AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine3.24 AS build
 
 WORKDIR /src
 COPY go.mod go.sum ./
@@ -15,7 +15,7 @@ RUN set -eu; \
         GOOS="$TARGETOS" GOARCH="$TARGETARCH" CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/tupi-mcp ./cmd/tupi-mcp; \
     fi
 
-FROM alpine:3.24 AS certificates
+FROM alpine:3.25 AS certificates
 
 RUN apk add --no-cache ca-certificates
 
